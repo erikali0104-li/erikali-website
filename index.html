@@ -321,14 +321,17 @@
       <p class="pre">For inquires on availability and quote, please contact </p>
     </div>
     <div class="work-form">
-<form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" autocomplete="on">
-  <input type="hidden" name="form-name" value="contact">
-  <p class="hp"><label><input aria-hidden="true" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<div class="form-sent" id="form-sent" role="status" hidden>Thank you for your message&mdash;it has been sent to Erika Li. I'll get back to you soon.</div>
+<form class="form" name="contact" method="POST" action="https://formsubmit.co/interpreting@erikali.com" autocomplete="on">
+  <input type="hidden" name="_subject" value="New Inquiry from erikali.com">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="https://erikali.com/?sent=1">
+  <input type="text" name="_honey" class="hp" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
   <fieldset>
     <legend>Name</legend>
     <div class="name-row">
-      <div><label class="caption" for="home-fname">First Name<span class="req">(required)</span></label><input id="home-fname" name="fname" type="text" autocomplete="given-name" required></div>
-      <div><label class="caption" for="home-lname">Last Name<span class="req">(required)</span></label><input id="home-lname" name="lname" type="text" autocomplete="family-name" required></div>
+      <div><label class="caption" for="home-fname">First Name<span class="req">(required)</span></label><input id="home-fname" name="First Name" type="text" autocomplete="given-name" required></div>
+      <div><label class="caption" for="home-lname">Last Name<span class="req">(required)</span></label><input id="home-lname" name="Last Name" type="text" autocomplete="family-name" required></div>
     </div>
   </fieldset>
   <div class="item"><label class="title" for="home-email">Email<span class="req">(required)</span></label><input id="home-email" name="email" type="email" required></div>
@@ -351,6 +354,9 @@
 <script>
 (function(){var b=document.querySelector('.burger'),m=document.querySelector('.mobile-menu');
 b.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close Menu':'Open Menu');m.setAttribute('aria-hidden',!o);});})();
+</script>
+<script>
+(function(){if(new URLSearchParams(location.search).get('sent')==='1'){var b=document.getElementById('form-sent');if(b){b.hidden=false;b.scrollIntoView({block:'center'});}}})();
 </script>
 </body>
 </html>
