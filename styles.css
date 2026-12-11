@@ -1,0 +1,217 @@
+/* E.L. INTERPRETING — static replica of the Squarespace 7.1 site */
+:root{
+  color-scheme: light;
+  --bg:#ECE4DA;          /* rgb(236,228,218) */
+  --bg-hero:#E9DFCC;     /* rgb(233,223,204) */
+  --text:#36302A;        /* rgb(54,48,42) */
+  --black:#000;
+  --field-bg:rgba(246,243,236,.8);
+  --field-border:rgba(54,48,42,.55);
+  --pad:4vw;
+  --gap:11px;
+  --heading:"Times New Roman", Times, serif;
+  --body:"PT Serif", Georgia, serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--heading);font-weight:400;letter-spacing:-.02em;margin:0}
+h1{font-size:calc(1rem + 3.5vw);line-height:1.056}
+h3{font-size:calc(1rem + 1.4vw);line-height:1.1424}
+h4{font-size:calc(1rem + .7vw);line-height:1.1712}
+p{margin:16px 0}
+p:first-child{margin-top:0}
+p:last-child{margin-bottom:0}
+.pre{white-space:pre-wrap}
+.skip{position:absolute;left:-16000px;top:24px}
+.skip:focus{left:24px;z-index:100;background:#000;color:#fff;padding:24px 35.2px;border-radius:6.4px}
+
+/* ---------- Header ---------- */
+.header{position:absolute;top:0;left:0;right:0;height:90px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
+.logo{font-family:var(--heading);font-size:calc(1rem + .5833vw);line-height:1.2;letter-spacing:-.02em;text-decoration:none;color:var(--text)}
+.page-home .logo,.page-home .nav a{color:var(--black)}
+.nav{display:flex;gap:29px}
+.nav a{font-size:16px;line-height:24px;padding:1.6px 0;text-decoration:none;color:var(--text)}
+.nav a:hover,.nav a.active{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.burger{display:none;background:none;border:0;padding:1px 6px;width:47px;height:37px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:9.5px;width:28px;height:1px;background:var(--text);transition:transform .25s,top .25s}
+.burger span:nth-child(1){top:15px}
+.burger span:nth-child(2){top:21px}
+.menu-open .burger span:nth-child(1){top:18px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){top:18px;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.mobile-menu a{font-family:var(--body);font-size:33.15px;line-height:33.15px;color:var(--text);text-decoration:none}
+.menu-open .mobile-menu{opacity:1;visibility:visible}
+.menu-open .header{position:fixed}
+
+/* ---------- Grid (Squarespace Fluid Engine: 24 cols, 11px gutter, 4vw margins) ---------- */
+.sec{position:relative}
+.grid{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));column-gap:var(--gap);padding:0 var(--pad)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-block;background:#000;color:#fff;font-family:var(--body);font-size:16px;line-height:22px;padding:24px 35.2px;border:0;border-radius:6.4px;text-decoration:none;cursor:pointer;transition:opacity .1s linear}
+.btn:hover{opacity:.8}
+.btn-learn{color:var(--bg-hero)}
+
+/* ---------- Home: hero ---------- */
+
+/* ---------- Home: services ---------- */
+
+/* ---------- Work with me (home) ---------- */
+.work{padding:119px 0 104px}
+.work-intro{grid-column:1/9}
+.work-intro h1{margin-bottom:32px}
+.work-form{grid-column:13/25}
+
+/* ---------- Form ---------- */
+.form fieldset{border:0;margin:0;padding:0;min-width:0}
+.form legend{padding:0;font-size:16px;line-height:28px}
+.name-row{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+.form .caption{display:block;font-size:12px;line-height:27px;height:27px}
+.form .title{display:block;font-size:16px;line-height:24px;padding-bottom:4px;height:28px}
+.form .req{opacity:.7;font-size:.892em;margin-left:.5em}
+.form .caption .req{margin-left:.4em}
+.form .item{margin-top:20px}
+.form input[type=text],.form input[type=email],.form textarea{display:block;width:100%;font-family:var(--body);font-size:16px;line-height:24px;color:var(--text);background:var(--field-bg);border:2px solid var(--field-border);border-radius:15px 0;padding:10px 20px;outline:none;-webkit-appearance:none;appearance:none;margin:0}
+.form input[type=text],.form input[type=email]{height:48px}
+.form textarea{height:100px;resize:vertical}
+.form textarea::placeholder{color:rgba(54,48,42,.55);opacity:1}
+.form input:focus,.form textarea:focus{border-color:var(--text)}
+.form .actions{margin-top:20px}
+.form .btn{min-height:70px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+/* ---------- Contact page ---------- */
+.contact{padding:90px 0 118px}
+.contact-left{grid-column:1/13;padding-top:58px}
+.contact-copy{margin-top:30px;max-width:calc((100% - 11 * var(--gap)) / 12 * 11 + 10 * var(--gap))}
+.contact .form{margin-top:40px;max-width:calc((100% - 11 * var(--gap)) / 12 * 10 + 9 * var(--gap))}
+.contact-img{grid-column:15/25;padding-top:79px}
+.contact-img img{width:100%;height:auto;aspect-ratio:546/621;object-fit:cover}
+
+/* ---------- About page ---------- */
+.about{padding:90px 0 6px}
+.about-text{grid-column:1/11;padding-top:79px}
+.about-col-a{grid-column:12/18;padding-top:86px}
+.about-col-b{grid-column:19/25;padding-top:88px}
+.about-col-a img,.about-col-b img{width:100%;height:auto}
+.about-col-a .i2{margin-top:39px}
+.about-col-a .i3{margin-top:37px}
+.about-col-b .i2{margin-top:28px}
+
+/* ---------- Footer ---------- */
+.footer{height:321px}
+.footer .grid{height:100%;align-items:start}
+.footer-text{grid-column:1/13;text-align:center;padding-top:112px}
+.footer-text h3{color:#000;margin-bottom:32px}
+.footer-text a{color:#000}
+.footer-stibc{grid-column:13/18;padding-top:96px}
+.footer-ontario{grid-column:19/23;padding-top:99px}
+.footer-stibc img,.footer-ontario img{width:100%;height:auto}
+
+/* ================= Mobile (Squarespace mobile layout < 768px) ================= */
+@media (max-width:767px){
+  :root{--pad:6vw}
+  h1{font-size:calc(1rem + 8.3077vw)}
+  h3{font-size:calc(1rem + 3.3231vw)}
+  h4{font-size:calc(1rem + 1.6615vw)}
+  .grid{display:block}
+  .header{height:84px}
+  .logo{font-size:1rem}
+  .nav{display:none}
+  .burger{display:block;margin-right:-6px}
+
+
+
+  .work{padding:70px 0 41px}
+  .work-intro h1{margin-bottom:32px}
+  .work-form{margin-top:44px}
+
+  .contact{padding:84px 0 35px}
+  .contact-left{padding-top:70px}
+  .contact-copy{margin-top:19px;max-width:none}
+  .contact .form{margin-top:63px;max-width:none}
+  .contact-img{padding-top:17px}
+  .contact-img img{aspect-ratio:343/479}
+
+  .about{padding:84px 0 70px}
+  .about-text{padding-top:70px}
+  .about-col-a,.about-col-b{padding-top:0}
+  .about-col-a img,.about-col-b img{width:auto;height:199px;margin:11px auto 0!important}
+
+  .footer{height:auto;padding:65px 0 61px}
+  .footer-text{padding-top:0}
+  .footer-stibc{padding-top:62px}
+  .footer-ontario{padding-top:59px}
+}
+
+/* ---------- Service highlights (added Dec 2026) ---------- */
+
+/* ================= Home page: simplified horizontal sections ================= */
+:root{--cream:#F5F0E8;--rule:rgba(54,48,42,.14)}
+html{scroll-behavior:smooth}
+.page-home *{box-shadow:none!important;text-shadow:none!important}
+.page-home section[id]{scroll-margin-top:24px}
+/* Hero */
+.hero{background:var(--bg-hero);padding-top:90px}
+.hero-name{grid-column:1/13;padding:64px 0 72px}
+.hero-name h1{color:#000}
+.hero-side{grid-column:13/25;padding:72px 0 72px 44px;border-left:1px solid var(--rule);color:#000}
+.hero-side h4{color:#000}
+.hero-titles{margin:12px 0 0;font-size:18px;line-height:28px;color:#000}
+.hero-titles a{color:#000}
+.hero-cta{margin-top:32px}
+/* Quick jump row */
+.jump{background:var(--bg-hero);border-top:1px solid var(--rule)}
+.jump-inner{display:flex;justify-content:center;align-items:center;gap:22px;padding:18px var(--pad)}
+.jump a{font-family:var(--body);font-size:16px;line-height:24px;color:var(--text);text-decoration:none}
+.jump a:hover{text-decoration:underline;text-underline-offset:4px}
+.jump span{color:var(--text);opacity:.45}
+/* Services */
+.svc-head{padding:72px 0 40px}
+.svc-head h1{grid-column:1/25}
+.band{border-top:1px solid var(--rule);padding:56px 0 60px}
+.band-a{background:var(--cream)}
+.band-b{background:var(--bg)}
+.band-title{grid-column:1/9}
+.band-title h3{margin-bottom:12px}
+.band-title p{margin:0}
+.band-body{grid-column:9/25}
+.band-body p{margin:0}
+/* 2x2 feature grid */
+.features{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:36px 56px}
+.features li{margin:0;padding:0}
+.features strong{display:block;font-weight:700;font-size:17px;line-height:26px;margin-bottom:4px;color:var(--text)}
+.features span{display:block;font-size:16px;line-height:24px;color:var(--text)}
+/* Court list */
+.key-list{list-style:none;margin:0;padding:0}
+.key-list li{margin:0 0 8px;font-size:17px;line-height:26px;font-weight:700;color:var(--text)}
+.key-list li:last-child{margin-bottom:0}
+.logos{display:flex;align-items:center;gap:36px;margin-top:32px}
+.logos img{height:auto}
+.logos .l-stibc{width:170px}
+.logos .l-ontario{width:135px}
+/* Contact band + footer */
+.work{border-top:1px solid var(--rule)}
+.footer-home{height:auto;padding:64px 0 68px;border-top:1px solid var(--rule)}
+.footer-home .footer-text{grid-column:1/25;padding-top:0}
+
+@media (max-width:767px){
+  .hero{padding-top:84px}
+  .hero-name{padding:48px 0 0}
+  .hero-side{padding:28px 0 44px;border-left:0}
+  .hero-titles{font-size:16px;line-height:26px}
+  .hero-cta{margin-top:28px}
+  .jump-inner{gap:10px;padding:14px var(--pad);flex-wrap:nowrap}
+  .svc-head{padding:48px 0 28px}
+  .band{padding:40px 0 44px}
+  .band-title h3{margin-bottom:8px}
+  .band-body{margin-top:20px}
+  .features{grid-template-columns:1fr;gap:22px}
+  .logos{gap:24px;margin-top:26px}
+  .logos .l-stibc{width:140px}
+  .logos .l-ontario{width:110px}
+  .footer-home{padding:48px 0 52px}
+}
