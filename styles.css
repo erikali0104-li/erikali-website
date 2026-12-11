@@ -163,12 +163,6 @@ html{scroll-behavior:smooth}
 .hero-titles{margin:12px 0 0;font-size:18px;line-height:28px;color:#000}
 .hero-titles a{color:#000}
 .hero-cta{margin-top:32px}
-/* Quick jump row */
-.jump{background:var(--bg-hero);border-top:1px solid var(--rule)}
-.jump-inner{display:flex;justify-content:center;align-items:center;gap:22px;padding:18px var(--pad)}
-.jump a{font-family:var(--body);font-size:16px;line-height:24px;color:var(--text);text-decoration:none}
-.jump a:hover{text-decoration:underline;text-underline-offset:4px}
-.jump span{color:var(--text);opacity:.45}
 /* Services */
 .svc-head{padding:72px 0 40px}
 .svc-head h1{grid-column:1/25}
@@ -204,7 +198,6 @@ html{scroll-behavior:smooth}
   .hero-side{padding:28px 0 44px;border-left:0}
   .hero-titles{font-size:16px;line-height:26px}
   .hero-cta{margin-top:28px}
-  .jump-inner{gap:10px;padding:14px var(--pad);flex-wrap:nowrap}
   .svc-head{padding:48px 0 28px}
   .band{padding:40px 0 44px}
   .band-title h3{margin-bottom:8px}
@@ -214,4 +207,185 @@ html{scroll-behavior:smooth}
   .logos .l-stibc{width:140px}
   .logos .l-ontario{width:110px}
   .footer-home{padding:48px 0 52px}
+}
+
+/* ================= Home hero: credentials + headshot (Dec 2026 revision) ================= */
+.hero .grid{align-items:center}
+.hero-copy{grid-column:1/15;padding:64px 48px 72px 0;color:#000}
+.hero-name{color:#000;margin:0 0 36px}
+.hero-creds{border-top:1px solid var(--rule);padding-top:28px}
+.hero-langs{color:#000;font-size:calc(1rem + 1.1vw);line-height:1.2}
+.hero-modes{margin:8px 0 0;font-family:var(--body);font-style:italic;font-size:19px;line-height:28px;color:#000;letter-spacing:.01em}
+.hero-roles{margin-top:26px;padding-top:24px;border-top:1px solid var(--rule)}
+.hero-role{margin:0 0 6px;font-family:var(--heading);font-size:24px;line-height:32px;color:#000;letter-spacing:-.01em}
+.hero-role:last-child{margin-bottom:0}
+.hero-accred{white-space:nowrap}
+.hero-copy .hero-cta{margin-top:36px}
+
+/* Headshot: the image file itself is cropped (top 70% of the photo, 4:5), so it is shown whole. */
+.hero-photo{grid-column:16/25;padding:48px 0 56px;display:flex;justify-content:flex-end}
+.headshot{margin:0;width:100%;max-width:440px;border:1px solid rgba(54,48,42,.18)}
+.headshot img{display:block;width:100%;height:auto}
+
+@media (max-width:1023px) and (min-width:768px){
+  .hero-copy{grid-column:1/14;padding-right:32px}
+  .hero-photo{grid-column:14/25}
+  .hero-role{font-size:21px;line-height:29px}
+}
+@media (max-width:767px){
+  .hero-copy{padding:44px 0 0}
+  .hero-name{margin-bottom:26px}
+  .hero-creds{padding-top:22px}
+  .hero-langs{font-size:calc(1rem + 2.6vw)}
+  .hero-modes{font-size:17px;line-height:26px;margin-top:6px}
+  .hero-roles{margin-top:20px;padding-top:18px}
+  .hero-role{font-size:20px;line-height:28px}
+  .hero-accred{white-space:normal}
+  .hero-copy .hero-cta{margin-top:28px}
+  .hero-photo{padding:36px 0 48px;justify-content:center}
+  .headshot{max-width:340px}
+}
+
+/* Section bar removed: hero flows straight into Services */
+.svc-head{border-top:1px solid var(--rule)}
+
+/* ================= About page: intro + Fan Bingbing photo, paired gallery (Dec 2026 revision) ================= */
+.page-about{--rule:rgba(54,48,42,.14)}
+.page-about *{box-shadow:none!important;text-shadow:none!important}
+.about{padding:90px 0 88px}
+.about .grid{align-items:start}
+/* Intro: bio left, TIFF 2026 photo right */
+.about-text{grid-column:1/15;padding:76px 24px 0 0;align-self:center}
+.about-text p{font-size:19px;line-height:1.75;margin:0 0 24px}
+.about-text p:last-child{margin-bottom:0}
+.about-fig-intro{grid-column:17/25;padding-top:76px}
+.about-fig{margin:0;display:flex;flex-direction:column;align-items:center}
+.about-fig img{display:block;width:100%;height:auto;border:1px solid rgba(54,48,42,.18);background:var(--bg)}
+.about-fig figcaption{width:100%;margin:16px 0 0;font-family:var(--body);font-style:italic;font-size:17px;line-height:26px;color:#3d3935;text-align:center}
+/* Gallery: portraits row, then landscapes row (matched heights) */
+.about-gallery{grid-column:1/25;margin-top:64px;padding-top:60px;border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;row-gap:64px;align-items:start}
+/* Landscape row: both photos the same height (trade-show ratio 4:3 sets it); awards photo (1.188:1) is 89.1% wide. */
+.about-gallery .fig-landscape{justify-content:flex-start}
+.about-gallery .fig-awards img{width:89.1%}
+
+@media (max-width:1023px) and (min-width:768px){
+  .about-text{grid-column:1/14;padding-right:8px}
+  .about-text p{font-size:17.5px}
+  .about-fig-intro{grid-column:15/25}
+  .about-gallery{column-gap:32px;row-gap:52px}
+}
+@media (max-width:767px){
+  .about{padding:84px 0 64px}
+  .about-text{padding:64px 0 0}
+  .about-text p{font-size:17.5px;line-height:1.7;margin-bottom:20px}
+  .about-fig-intro{padding-top:40px;width:100%;max-width:340px;margin:0 auto}
+  .about-gallery{margin-top:48px;padding-top:44px;display:flex;flex-direction:column;align-items:center;gap:44px}
+  .about-gallery .about-fig{width:100%}
+  .about-gallery .fig-portrait{max-width:360px}
+  .about-gallery .fig-awards img{width:100%}
+  .about-fig figcaption{font-size:16px;line-height:24px;margin-top:14px}
+}
+
+/* ================= Home page: larger, better-proportioned type (Dec 2026 revision) ================= */
+.page-home .hero-name{font-size:calc(1rem + 4.6vw)}
+.page-home .hero-langs{font-size:calc(1rem + 1.55vw);line-height:1.25}
+.page-home .hero-modes{font-size:22px;line-height:32px}
+.page-home .hero-role{font-size:28px;line-height:38px}
+.page-home .svc-head h1{font-size:calc(1rem + 4vw)}
+.page-home .band-title h3{font-size:calc(1rem + 1.75vw);line-height:1.2}
+.page-home .band-title p{font-size:18px;line-height:28px}
+.page-home .band-body p{font-size:18px;line-height:29px}
+.page-home .features strong{font-size:19px;line-height:28px}
+.page-home .features span{font-size:18px;line-height:28px}
+.page-home .key-list li{font-size:19px;line-height:29px}
+.page-home .work-intro h1{font-size:calc(1rem + 4vw)}
+.page-home .work-intro p{font-size:18px;line-height:29px}
+@media (max-width:1023px) and (min-width:768px){
+  .page-home .hero-role{font-size:24px;line-height:33px}
+  .page-home .hero-modes{font-size:20px;line-height:30px}
+}
+@media (max-width:767px){
+  .page-home .hero-name{font-size:calc(1rem + 9.5vw)}
+  .page-home .hero-langs{font-size:calc(1rem + 3.4vw)}
+  .page-home .hero-modes{font-size:19px;line-height:28px}
+  .page-home .hero-role{font-size:22px;line-height:31px}
+  .page-home .svc-head h1{font-size:calc(1rem + 9vw)}
+  .page-home .band-title h3{font-size:calc(1rem + 4.2vw)}
+  .page-home .band-title p{font-size:17px;line-height:26px}
+  .page-home .band-body p{font-size:17px;line-height:27px}
+  .page-home .features strong{font-size:18px;line-height:27px}
+  .page-home .features span{font-size:17px;line-height:26px}
+  .page-home .key-list li{font-size:18px;line-height:27px}
+  .page-home .work-intro h1{font-size:calc(1rem + 9vw)}
+  .page-home .work-intro p{font-size:17px;line-height:27px}
+}
+
+/* Keep "[MAG | S.T.I.B.C]" together on one line */
+.hero-accred{white-space:nowrap}
+@media (max-width:767px){.hero-accred{white-space:nowrap}}
+
+/* ================= About gallery: 3 portraits + 2 landscapes; identical image-to-caption gap (Dec 2026) ================= */
+.about-gallery{display:block}
+.about-row{display:grid;align-items:start}
+.about-row-portraits{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+.about-row-landscapes{grid-template-columns:1.188fr 1.333fr;column-gap:56px;margin-top:64px}
+.about-gallery .about-fig{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.about-gallery .about-fig img,.about-gallery .fig-awards img{display:block;width:100%;height:auto;max-height:none;margin:0}
+.about-fig figcaption,.about-gallery .about-fig figcaption,.about-fig-intro figcaption{display:block;width:100%;margin:16px 0 0;padding:0;font-family:var(--body);font-style:italic;font-size:17px;line-height:26px;color:#3d3935;text-align:center}
+
+@media (max-width:1023px) and (min-width:768px){
+  .about-row-portraits{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+  .about-row-landscapes{column-gap:32px;margin-top:52px}
+  .about-gallery .fig-portrait figcaption{font-size:15.5px;line-height:23px}
+}
+@media (max-width:767px){
+  .about-gallery{display:block}
+  .about-row{display:flex;flex-direction:column;align-items:center;gap:44px}
+  .about-row-landscapes{margin-top:44px}
+  .about-gallery .about-fig{width:100%}
+  .about-gallery .fig-portrait{max-width:360px}
+  .about-fig figcaption,.about-gallery .about-fig figcaption,.about-fig-intro figcaption{font-size:16px;line-height:24px;margin-top:14px}
+}
+
+/* ================= Type harmonization: refined headers, larger content (Dec 2026) ================= */
+/* Headers toned down */
+.page-home .hero-name{font-size:56px;line-height:1.06}
+.page-home .svc-head h1,.page-home .work-intro h1{font-size:46px;line-height:1.1}
+.page-home .band-title h3{font-size:30px;line-height:1.2}
+.contact-left h1{font-size:46px;line-height:1.1}
+/* Hero credentials kept in proportion with the headshot */
+.page-home .hero-langs{font-size:36px;line-height:1.25}
+.page-home .hero-modes{font-size:22px;line-height:32px}
+.page-home .hero-role{font-size:27px;line-height:37px}
+/* Content copy: one consistent size */
+.page-home .band-title p,.page-home .band-body p,.page-home .features span,.page-home .work-intro p,
+.contact-copy p,.about-text p{font-size:19px;line-height:1.74}
+.page-home .features strong,.page-home .key-list li{font-size:20px;line-height:1.55}
+.about-text p{margin:0 0 24px}
+.about-text p:last-child{margin-bottom:0}
+.about-text{grid-column:1/16}
+.about-fig-intro{grid-column:17/25}
+
+@media (max-width:1023px) and (min-width:768px){
+  .page-home .hero-name{font-size:48px}
+  .page-home .svc-head h1,.page-home .work-intro h1,.contact-left h1{font-size:42px}
+  .page-home .band-title h3{font-size:26px}
+  .page-home .hero-langs{font-size:30px}
+  .page-home .hero-role{font-size:23px;line-height:32px}
+  .page-home .hero-modes{font-size:20px;line-height:30px}
+  .about-text{grid-column:1/14}
+  .about-fig-intro{grid-column:15/25}
+  .about-text p{font-size:18px}
+}
+@media (max-width:767px){
+  .page-home .hero-name{font-size:46px}
+  .page-home .svc-head h1,.page-home .work-intro h1,.contact-left h1{font-size:40px}
+  .page-home .band-title h3{font-size:28px}
+  .page-home .hero-langs{font-size:30px}
+  .page-home .hero-modes{font-size:19px;line-height:28px}
+  .page-home .hero-role{font-size:22px;line-height:31px}
+  .page-home .band-title p,.page-home .band-body p,.page-home .features span,.page-home .work-intro p,
+  .contact-copy p,.about-text p{font-size:17.5px;line-height:1.72}
+  .page-home .features strong,.page-home .key-list li{font-size:18.5px;line-height:1.55}
 }
