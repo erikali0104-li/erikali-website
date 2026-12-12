@@ -407,8 +407,8 @@ p.hero-langs{font-family:var(--heading);font-weight:400;letter-spacing:-.02em;ma
 
 /* ================= Home hero: Learn more + Contact buttons ================= */
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
-.btn-contact{background:transparent;color:#36302A;border:1px solid #36302A;padding:23px 34.2px;transition:background-color .15s linear,color .15s linear}
-.btn-contact:hover,.btn-contact:focus-visible{background:#36302A;color:#ECE4DA;opacity:1}
+.btn-contact{background-color:#1E3148;border:1px solid #1E3148;border-color:#1E3148;color:#FAF7F2;padding:23px 34.2px;box-shadow:none;transition:background-color .15s linear,border-color .15s linear,color .15s linear}
+.btn-contact:hover,.btn-contact:focus-visible{background-color:#152334;border-color:#152334;color:#FAF7F2;opacity:1;box-shadow:none}
 .page-home section#work-with-me{scroll-margin-top:24px}
 @media (max-width:767px){
   .hero-actions{gap:12px}
