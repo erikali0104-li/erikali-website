@@ -135,6 +135,7 @@
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_next" value="https://erikali.com/contact/?sent=1">
   <input type="text" name="_honey" class="hp" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="hidden" name="_captcha" value="false">
   <fieldset>
     <legend>Name</legend>
     <div class="name-row">
@@ -230,14 +231,32 @@ b.addEventListener('click',function(){var o=document.body.classList.toggle('menu
     function restore(){if(btn){btn.disabled=false;btn.textContent=label;}}
     function fallback(){restore();HTMLFormElement.prototype.submit.call(form);}
     if(btn){btn.disabled=true;btn.textContent='Sending...';}
-    fetch('https://formsubmit.co/ajax/interpreting@erikali.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
+    var payload={};
+    new FormData(form).forEach(function(v,k){if(k!=='_next')payload[k]=v;});
+    var controller=window.AbortController?new AbortController():null;
+    var finished=false;
+    var timer=setTimeout(function(){
+      if(controller)controller.abort();
+      if(!finished){finished=true;fallback();}
+    },90000);
+    var opts={method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)};
+    if(controller)opts.signal=controller.signal;
+    fetch('https://formsubmit.co/ajax/interpreting@erikali.com',opts)
       .then(function(res){return res.json().then(function(data){return {ok:res.ok,data:data};},function(){return {ok:false,data:null};});})
       .then(function(r){
+        clearTimeout(timer);
+        if(finished)return;
+        finished=true;
         var d=r.data||{};
         if(r.ok&&(d.success==='true'||d.success===true)){form.reset();restore();openModal();}
         else{fallback();}
       })
-      .catch(fallback);
+      .catch(function(){
+        clearTimeout(timer);
+        if(finished)return;
+        finished=true;
+        fallback();
+      });
   });
 })();
 </script>
