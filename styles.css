@@ -399,3 +399,17 @@ p.hero-langs{font-family:var(--heading);font-weight:400;letter-spacing:-.02em;ma
 .form-sent{margin:0 0 24px;padding:16px 20px;background:#ECE4DA;color:#36302A;border:1px solid rgba(54,48,42,.55);font-family:var(--body);font-size:16px;line-height:24px;box-shadow:none}
 .contact .form-sent{margin-top:40px;max-width:calc((100% - 11 * var(--gap)) / 12 * 10 + 9 * var(--gap))}
 @media (max-width:767px){.contact .form-sent{margin-top:63px;max-width:none}}
+
+/* ================= Desktop navigation: clearer About / Contact (Dec 2026) ================= */
+.nav{gap:40px;align-items:center}
+.nav a,.page-home .nav a{font-family:var(--body);font-size:21px;line-height:30px;color:#36302A;letter-spacing:.01em;padding:4px 0 5px;border-bottom:1px solid transparent;text-decoration:none;transition:border-color .15s linear}
+.nav a:hover,.nav a:focus-visible,.nav a.active{text-decoration:none;border-bottom-color:#36302A}
+
+/* ================= Home hero: Learn more + Contact buttons ================= */
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.btn-contact{background:transparent;color:#36302A;border:1px solid #36302A;padding:23px 34.2px;transition:background-color .15s linear,color .15s linear}
+.btn-contact:hover,.btn-contact:focus-visible{background:#36302A;color:#ECE4DA;opacity:1}
+.page-home section#work-with-me{scroll-margin-top:24px}
+@media (max-width:767px){
+  .hero-actions{gap:12px}
+}

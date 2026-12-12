@@ -257,7 +257,7 @@
           <p class="hero-role pre">Certified Court Interpreter in Ontario and British Columbia&nbsp;<span class="hero-accred">[MAG&nbsp;|&nbsp;S.T.I.B.C]</span></p>
         </div>
       </div>
-      <div class="hero-cta"><a class="btn btn-learn" href="about/">Learn more</a></div>
+      <div class="hero-cta hero-actions"><a class="btn btn-learn" href="about/">Learn more</a><a class="btn btn-contact" href="#work-with-me">Contact</a></div>
     </div>
     <div class="hero-photo">
       <figure class="headshot"><img src="assets/home-headshot.jpg" width="1000" height="1251" alt="Erika Li, Chinese-English and Mandarin conference interpreter in Toronto, at the Toronto International Film Festival (TIFF)" fetchpriority="high"></figure>
@@ -314,18 +314,18 @@
     </div>
   </div>
 </section>
-<section class="sec work" id="work">
+<section class="sec work" id="work-with-me">
   <div class="grid">
     <div class="work-intro">
       <h2 class="pre">Work with Me</h2>
       <p class="pre">For inquires on availability and quote, please contact </p>
     </div>
     <div class="work-form">
-<div class="form-sent" id="form-sent" role="status" hidden>Thank you for your message&mdash;it has been sent to Erika Li. I'll get back to you soon.</div>
+<div class="form-sent" id="form-sent" role="status" hidden>Thank you for reaching out, I will get back to you shortly.</div>
 <form class="form" name="contact" method="POST" action="https://formsubmit.co/interpreting@erikali.com" autocomplete="on">
   <input type="hidden" name="_subject" value="New Inquiry from erikali.com">
   <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_next" value="https://erikali.com/?sent=1">
+  <input type="hidden" name="_next" value="https://erikali.com/?sent=1#work-with-me">
   <input type="text" name="_honey" class="hp" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
   <fieldset>
     <legend>Name</legend>
@@ -356,7 +356,7 @@
 b.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close Menu':'Open Menu');m.setAttribute('aria-hidden',!o);});})();
 </script>
 <script>
-(function(){if(new URLSearchParams(location.search).get('sent')==='1'){var b=document.getElementById('form-sent');if(b){b.hidden=false;b.scrollIntoView({block:'center'});}}})();
+(function(){if(new URLSearchParams(location.search).get('sent')==='1'){var b=document.getElementById('form-sent');if(b){b.hidden=false;b.scrollIntoView({behavior:'smooth',block:'center'});}}})();
 </script>
 </body>
 </html>
